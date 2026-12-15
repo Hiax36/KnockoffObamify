@@ -1,5 +1,5 @@
 # KnockoffObamify
-![image](https://github.com/Hiax36/KnockoffObamify/blob/main/examplegif.gif?raw=true)
+<img src="https://github.com/Hiax36/KnockoffObamify/blob/main/examplegif.gif?raw=true" alt="Paint image turning into Obama" width="300" height="300">
 
 Recreation of Spu7Nix's Obamify project(https://github.com/Spu7Nix/obamify), done in Python with multithreading
 
