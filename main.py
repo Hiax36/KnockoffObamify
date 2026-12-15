@@ -5,27 +5,28 @@ import sys
 import imageio
 import time
 
-inputImage = "sm64.png"
+inputImage = "images/color.jpg"
 goalImage = "obama.png"
-saveAsGif = False
+saveAsGif = True
 useMultithreading = True
 useHeuristic = True
-heuristicRadius = 3
+heuristicRadius = 7
 obamaThreshold = 0.7
 imgscale = (0.7,0.7)
-imgsize = (200,200)
-imageLock = threading.Lock()
+imgsize = (128,128)
+
 
 sizeby = "size"
-threadCount = 10
+threadCount = 8
 
 threads = list()
-
+imageLock = threading.Lock()
 
 def main():
     global currentImage
     global goalImg
     global Running
+    global writer
 
     inputImg = cv2.imread(inputImage, cv2.IMREAD_COLOR)
     goalImg = cv2.imread(goalImage, cv2.IMREAD_COLOR)
@@ -67,6 +68,7 @@ def main():
         
 def exitProgram():
     global Running
+    global writer
     if saveAsGif:
         print("Saving gif...")
         writer.close()
