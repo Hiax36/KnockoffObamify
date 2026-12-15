@@ -1,5 +1,6 @@
 # KnockoffObamify
 ![image](https://github.com/Hiax36/KnockoffObamify/blob/main/examplegif.gif?raw=true)
+
 Recreation of Spu7Nix's Obamify project(https://github.com/Spu7Nix/obamify), done in Python with multithreading
 
 ## Usage
