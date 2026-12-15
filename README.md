@@ -3,3 +3,5 @@ Recreation of Spu7Nix's Obamify project(https://github.com/Spu7Nix/obamify), don
 
 ## Usage
 Set parameters at the start of main.py and run!
+
+No AI was used in the creation of this project.
