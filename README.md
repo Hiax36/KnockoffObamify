@@ -1,2 +1,5 @@
 # KnockoffObamify
-Recreation of Spu7Nix's Obamify project, done in Python with multithreading
+Recreation of Spu7Nix's Obamify project(https://github.com/Spu7Nix/obamify), done in Python with multithreading
+
+## Usage
+Set parameters at the start of main.py and run!
