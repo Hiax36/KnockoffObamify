@@ -5,19 +5,19 @@ import sys
 import imageio
 import time
 
-inputImage = "images/color.jpg"
+inputImage = "images/willow.png"
 goalImage = "obama.png"
-saveAsGif = True
+saveAsGif = False
 useMultithreading = True
 useHeuristic = True
-heuristicRadius = 7
+heuristicRadius = 2
 obamaThreshold = 0.7
 imgscale = (0.7,0.7)
-imgsize = (128,128)
+imgsize = (256,256)
 
 
 sizeby = "size"
-threadCount = 8
+threadCount = 16
 
 threads = list()
 imageLock = threading.Lock()
@@ -55,8 +55,8 @@ def main():
                 generateAndTestSwap()
             obamaResemblance = 1 - np.linalg.norm(currentImage - goalImg) / (currentImage.shape[0] * currentImage.shape[1] * 3)
             print("Your image is " + str(obamaResemblance * 100.0)[0:5] + "% Obama",end="\r")
-            if obamaResemblance >= obamaThreshold:
-                exitProgram()
+            #if obamaResemblance >= obamaThreshold:
+            #    exitProgram()
             
             if saveAsGif:
                 writer.append_data(cv2.cvtColor(currentImage, cv2.COLOR_BGR2RGB))
@@ -82,7 +82,7 @@ def generateAndTestSwap():
     while Running:
         if useHeuristic:
             point1 = np.array((np.random.randint(0,currentImage.shape[0]),np.random.randint(0,currentImage.shape[1])))
-            point2 = tuple(np.mod(np.add(point1,(np.random.randint(0,heuristicRadius),np.random.randint(0,heuristicRadius))),(currentImage.shape[0],currentImage.shape[1])))
+            point2 = tuple(np.mod(np.add(point1,(np.random.randint(-heuristicRadius,heuristicRadius),np.random.randint(-heuristicRadius,heuristicRadius))),(currentImage.shape[0],currentImage.shape[1])))
             point1 = tuple(point1)
         else:
             point1 = (np.random.randint(0,currentImage.shape[0]),np.random.randint(0,currentImage.shape[1]))
